@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local CLI run log
+runs.jsonl
+
+# playwright mcp output
+.playwright-mcp/
+
+# ship the template, not the secrets
+!.env.example

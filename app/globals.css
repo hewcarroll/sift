@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  sift — a workshop palette. Deep charcoal, teal signal, amber for anything
+  that needs a human. Tokens here become Tailwind utilities (bg-surface,
+  text-muted, border-line, ...).
+*/
+@theme {
+  /* Surfaces */
+  --color-bg: #0b0f14;
+  --color-surface: #121a22;
+  --color-surface-2: #18222c;
+  --color-line: #22303c;
+  --color-line-soft: #1a242e;
+
+  /* Text */
+  --color-fg: #e6edf3;
+  --color-muted: #8b9bab;
+  --color-faint: #5f7183;
+
+  /* Brand — teal */
+  --color-brand: #2dd4bf;
+  --color-brand-hover: #14b8a6;
+  --color-brand-fg: #04201c;
+  --color-brand-soft: #0d2b2a;
+
+  /* Attention — amber */
+  --color-accent: #f59e0b;
+  --color-accent-soft: #2a1f0c;
+
+  /* Status */
+  --color-success: #34d399;
+  --color-success-soft: #0d2620;
+  --color-danger: #f87171;
+  --color-danger-soft: #2a1416;
+
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(55rem 38rem at 82% -12%, rgba(45, 212, 191, 0.10), transparent 60%),
+    radial-gradient(45rem 32rem at -8% 4%, rgba(245, 158, 11, 0.05), transparent 55%);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* Wide tables must scroll inside their own box, never the page. */
+.scroll-x {
+  overflow-x: auto;
+  max-width: 100%;
 }
